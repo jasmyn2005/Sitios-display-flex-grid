@@ -1,0 +1,155 @@
+/* === CONFIGURACIÓN GLOBAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --verde-oscuro: #1a2e1a;
+  --verde-medio: #2d5a27;
+  --verde-suave: #4a7c59;
+  --verde-claro: #8fbc8f;
+  --crema: #f0ebe1;
+  --texto: #e8f5e9;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: #1a2e1a;
+  color: #e8f5e9;
+}
+
+/* === HEADER === */
+header {
+  background: linear-gradient(135deg, #0d1f0d, #1a2e1a, #2d5a27);
+  padding: 60px 40px;
+  text-align: center;
+  border-bottom: 2px solid #4a7c59;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(74,124,89,0.2), transparent 70%);
+}
+
+.header-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  display: inline-block;
+  background: #4a7c59;
+  color: #f0ebe1;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  color: #f0ebe1;
+  margin-bottom: 12px;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #8fbc8f;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* === GRID LAYOUT === */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 320px 260px 260px;
+  gap: 16px;
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Posicionamiento de Celdas --- */
+.hero {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+}
+
+.tall {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+}
+
+.wide {
+  grid-column: 1 / 3;
+  grid-row: 3 / 4;
+}
+
+/* === TARJETAS (CARDS) === */
+.card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+/* --- Overlay de Texto --- */
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(13, 31, 13, 0.92), rgba(13, 31, 13, 0.4) 60%, transparent);
+}
+
+.card-overlay h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #f0ebe1;
+  margin-bottom: 4px;
+}
+
+.card-overlay p {
+  font-size: 0.85rem;
+  color: #8fbc8f;
+  line-height: 1.4;
+}
+
+/* === FOOTER === */
+footer {
+  text-align: center;
+  padding: 24px;
+  background: #0d1f0d;
+  color: #4a7c59;
+  font-size: 0.85rem;
+  border-top: 1px solid #2d5a27;
+}
